@@ -1,0 +1,27 @@
+{* Language switch of the sign pages: Accessory/Widget/@nav-lang.latte of drago-ui with a text button of the auth frame; names are not translated. *}
+{parameters string $lang, array $languages}
+
+<div class="dropdown">
+	<button type="button" class="btn btn-text" aria-expanded="false" data-bs-toggle="dropdown">
+		<i class="bi bi-translate me-1" aria-hidden="true"></i>
+		<span class="visually-hidden">{='Language'|translate}: </span>
+		{$lang|upper}
+	</button>
+	<ul class="dropdown-menu dropdown-menu-end">
+		<li><h6 class="dropdown-header">{='Language'|translate}</h6></li>
+		<li n:foreach="$languages as $code => $name">
+			{var $current = $code === $lang}
+			<a
+				n:href="this, lang: $code"
+				n:attr="aria-current: $current ? 'page'"
+				hreflang="{$code}"
+				lang="{$code}"
+				class="{['dropdown-item', 'd-flex', 'align-items-center', 'gap-3', $current ? 'active']}"
+			>
+				<span class="me-auto">{$name}</span>
+				<span class="small text-body-secondary">{$code|upper}</span>
+				<i class="{['bi', 'bi-check-lg', !$current ? 'invisible']}" aria-hidden="true"></i>
+			</a>
+		</li>
+	</ul>
+</div>

@@ -1,5 +1,5 @@
-{block title}{if $user->loggedIn}{_'Sign out'}{else}{_'Signed out'}{/if}{/block}
-{block subtitle}{if $user->loggedIn}{_'Do you want to sign out of your account?'}{else}{_'You are now signed out of your account.'}{/if}{/block}
+{block title}{if $user->loggedIn}{='Sign out'|translate}{else}{='Signed out'|translate}{/if}{/block}
+{block subtitle}{if $user->loggedIn}{='Do you want to sign out of your account?'|translate}{else}{='You are now signed out of your account.'|translate}{/if}{/block}
 
 {block content}
 	{if $user->loggedIn}
@@ -12,7 +12,7 @@
 		{/embed}
 	{else}
 		<div class="d-grid">
-			<a n:href="in" class="btn btn-primary ajax" data-link-disable>{_'Back to sign in'}</a>
+			<a n:href="in" class="btn btn-primary ajax" data-link-disable>{='Back to sign in'|translate}</a>
 		</div>
 	{/if}
 {/block}

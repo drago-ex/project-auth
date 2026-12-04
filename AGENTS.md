@@ -9,16 +9,15 @@ sign-up, password recovery, email verification, user roles and `bin/create-user`
 - `resources/app/Model/User`: `UserAuthenticator`, `UserRepository`, `UserTokenRepository`, entities.
 - `resources/app/Presentation/Sign`: `SignPresenter`, factories, `PasswordPolicy`, `RateLimiter`, `SignInLimiter`,
   `Recovery/`, `Verification/`, `Email/`, `conf.neon`, `acl.neon`, `Translate/cs.neon`.
-- `resources/app/Presentation/Accessory`: `RequireLogged`, `Widget/@brand.latte` (copied, so project-settings can
-  replace the brand; the logo is a white N in a blue circle as an inline SVG, the same drawing as `www/favicon.svg` of drago-ex/project,
-  linked by every layout as the icon of the browser tab).
+- `resources/app/Presentation/Accessory`: `RequireLogged`. The sign-in layout imports the brand of drago-ui
+  (`Accessory/Widget/@brand.latte`, required for it), which project-settings replaces with the name of the website.
 - `resources/backend/acl.neon`: the administrator-only `Backend:Admin`, installed by `replace` (`replace-once`,
   priority 100) over the open `Admin/acl.neon` of project-backend (a `copy` would be skipped, the file exists).
   The administration closes when the sign-in comes; project-backend stays open so it works alone.
 - `resources/assets/sign-in.js` + `.scss`: an own Vite entry; `package.json` (with `name`) brings its npm
   dependencies through `npm-loader.js` of drago-ex/project.
 - The sign pages are the compostrap module `auth` (`@layout.latte`: `auth-page`, `auth-top` with the brand, the theme toggle and the language
-  dropdown [`lang-switch-item` of drago-ex/translator], `auth-card auth-card-split` with the visual, `main.auth-body` = the snippet `content`,
+  dropdown [`Sign/@auth-lang.latte`: `Accessory/Widget/@nav-lang.latte` of drago-ui with the text button of the auth frame, the names in their own language], `auth-card auth-card-split` with the visual, `main.auth-body` = the snippet `content`,
   `auth-footer`); the links under a form are plain `a.ajax` in `auth-links`. A new password (sign-up, recovery) is written in the template with
   the strength meter (`strength-bar` + `strength-text`), not by the `password-toggle` define of drago-ex/form; the names of the levels and
   `PasswordPolicy::MinLength` are data attributes of the body (`data-strength-*`), which `sign-in.js` passes to `Strength.init()` (a presenter has
@@ -45,7 +44,7 @@ sign-up, password recovery, email verification, user roles and `bin/create-user`
   Codes (block `code`, the recovery code) and email addresses (`{include email-badge, text: …}`) are light badges in
   the colors of `badge badge-subtle theme-primary` of compostrap, written out (no CSS variables in email clients);
   a code is not a button (user's wish: the blue box looked clickable). The button is the primary color of compostrap.
-  A text with an address in a badge splits its translation at `%s` (`|translate`), because a parameter of `{_}` would
+  A text with an address in a badge splits its translation at `%s` (`|translate`), because a parameter of `|translate` would
   escape the badge.
 - Sign-up with a registered address and verification on: `VerificationService::alreadyRegistered()` emails the
   owner (at most 3 per address and hour) and the form answers like a success; without verification the form says

@@ -1,7 +1,7 @@
 {varType App\Presentation\Sign\Recovery\Token $signRecoveryToken}
 
-{block title}{_'Password recovery'}{/block}
-{block subtitle}{_'Follow the steps to restore access to your account.'}{/block}
+{block title}{='Password recovery'|translate}{/block}
+{block subtitle}{='Follow the steps to restore access to your account.'|translate}{/block}
 
 {block content}
 	{if !$signRecoveryToken->hasToken}
@@ -15,7 +15,7 @@
 		{/embed}
 
 		<div class="auth-links">
-			<a n:href="in" class="ajax" data-link-disable>{_'Back to sign in'}</a>
+			<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
 		</div>
 
 	{elseif !$signRecoveryToken->isTokenChecked}
@@ -23,27 +23,27 @@
 			{block form}
 				{* the code is typed into slots (the module otp-input of compostrap); one real input holds the value *}
 				<div class="col-12 form-error">
-					{label token, class => 'form-label fw-semibold' /}
+					{label token, class: 'form-label fw-semibold' /}
 					<div class="otp otp-sm otp-fill" data-bs-otp>
-						{input token, class => 'otp-input', maxlength => 6}
+						{input token, class: 'otp-input', maxlength: 6}
 					</div>
 				</div>
 				<div class="col-12 d-grid">
 					{include submit, name: 'send'}
 				</div>
 				<div class="col-12">
-					<p class="mb-2">{_'If this address is registered, we have sent a code to it:'}</p>
+					<p class="mb-2">{='If this address is registered, we have sent a code to it:'|translate}</p>
 					<div class="d-flex align-items-center justify-content-between gap-3 rounded px-3 py-2 bg-body-tertiary">
 						<span class="text-break">{$signRecoveryToken->email}</span>
-						<a n:href="changeRecoveryEmail!" class="ajax flex-shrink-0" data-link-disable>{_'Change'}</a>
+						<a n:href="changeRecoveryEmail!" class="ajax flex-shrink-0" data-link-disable>{='Change'|translate}</a>
 					</div>
 				</div>
 			{/block}
 		{/embed}
 
 		<div class="auth-links">
-			<a n:href="resendRecovery!" class="ajax" data-link-disable>{_'Send a new code'}</a>
-			<a n:href="in" class="ajax" data-link-disable>{_'Back to sign in'}</a>
+			<a n:href="resendRecovery!" class="ajax" data-link-disable>{='Send a new code'|translate}</a>
+			<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
 		</div>
 
 	{else}
@@ -52,15 +52,21 @@
 			{block form}
 				{* a new password shows its strength while it is typed (the module strength of compostrap) *}
 				<div class="col-12 form-error">
-					{label password, class => 'form-label fw-semibold' /}
+					{label password, class: 'form-label fw-semibold' /}
 					<div class="password-toggle">
-						{input password, class => 'form-control', aria-describedby => 'password-strength'}
-						<button type="button" class="password-toggle-btn" data-password-toggle aria-label="{_'Show password'}" aria-pressed="false"></button>
+						{input password, class: 'form-control', aria-describedby: 'password-strength'}
+						<button
+							type="button"
+							class="password-toggle-btn"
+							aria-label="{='Show password'|translate}"
+							aria-pressed="false"
+							data-password-toggle
+						></button>
 					</div>
 					<div class="strength-bar" data-bs-strength></div>
 					<span class="strength-text" id="password-strength" aria-live="polite"></span>
 				</div>
-				{include password-toggle, name: 'verify'}
+				{include password, name: 'verify'}
 				<div class="col-12 d-grid">
 					{include submit, name: 'send'}
 				</div>
@@ -68,7 +74,7 @@
 		{/embed}
 
 		<div class="auth-links">
-			<a n:href="in" class="ajax" data-link-disable>{_'Back to sign in'}</a>
+			<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
 		</div>
 
 	{/if}

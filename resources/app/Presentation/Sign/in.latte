@@ -1,5 +1,6 @@
-{block title}{_'Sign in to your account'}{/block}
-{block subtitle}{_'Enter your email and password to continue.'}{/block}
+{templateType App\Presentation\Sign\SignTemplate}
+{block title}{='Sign in to your account'|translate}{/block}
+{block subtitle}{='Enter your email and password to continue.'|translate}{/block}
 
 {block content}
 	{if !$user->loggedIn}
@@ -7,7 +8,7 @@
 			{import '../Accessory/Widget/@form-password.latte'}
 			{block form}
 				{include input, name: 'email'}
-				{include password-toggle, name: 'password'}
+				{include password, name: 'password'}
 				<div class="col-12 d-grid">
 					{include submit, name: 'send'}
 				</div>
@@ -15,18 +16,18 @@
 		{/embed}
 
 		<div class="auth-links">
-			<a n:href="up" class="ajax" data-link-disable>{_'Create account'}</a>
-			<a n:href="recovery" class="ajax" data-link-disable>{_'Forgot your password?'}</a>
-			<a n:if="$verificationEnabled && $notConfirmed" n:href="verification" class="ajax" data-link-disable>{_'Send the confirmation email again'}</a>
+			<a n:href="up" class="ajax" data-link-disable>{='Create account'|translate}</a>
+			<a n:href="recovery" class="ajax" data-link-disable>{='Forgot your password?'|translate}</a>
+			<a n:if="$verificationEnabled && $notConfirmed" n:href="verification" class="ajax" data-link-disable>{='Send the confirmation email again'|translate}</a>
 		</div>
 
 	{else}
-		<p>{_'You are already logged in. You can continue to the administration or log out and switch accounts.'}</p>
+		<p>{='You are already logged in. You can continue to the administration or log out and switch accounts.'|translate}</p>
 		<div class="d-grid">
-			<a n:href=":Backend:Admin:" class="btn btn-primary">{_'Administration'}</a>
+			<a n:href=":Backend:Admin:" class="btn btn-primary">{='Administration'|translate}</a>
 		</div>
 		<div class="auth-links">
-			<a n:href="out" class="ajax" data-link-disable>{_'Sign out'}</a>
+			<a n:href="out" class="ajax" data-link-disable>{='Sign out'|translate}</a>
 		</div>
 	{/if}
 {/block}

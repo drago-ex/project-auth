@@ -1,5 +1,5 @@
-{block title}{_'Create account'}{/block}
-{block subtitle}{_'Enter your details to create a new account.'}{/block}
+{block title}{='Create account'|translate}{/block}
+{block subtitle}{='Enter your details to create a new account.'|translate}{/block}
 
 {block content}
 	{embed '../Accessory/Widget/@form.latte', name: 'signUp', class: 'ajax', najaHistory: 'replace'}
@@ -9,15 +9,21 @@
 			{include input, name: 'email'}
 			{* a new password shows its strength while it is typed (the module strength of compostrap) *}
 			<div class="col-12 form-error">
-				{label password, class => 'form-label fw-semibold' /}
+				{label password, class: 'form-label fw-semibold' /}
 				<div class="password-toggle">
-					{input password, class => 'form-control', aria-describedby => 'password-strength'}
-					<button type="button" class="password-toggle-btn" data-password-toggle aria-label="{_'Show password'}" aria-pressed="false"></button>
+					{input password, class: 'form-control', aria-describedby: 'password-strength'}
+					<button
+						type="button"
+						class="password-toggle-btn"
+						aria-label="{='Show password'|translate}"
+						aria-pressed="false"
+						data-password-toggle
+					></button>
 				</div>
 				<div class="strength-bar" data-bs-strength></div>
 				<span class="strength-text" id="password-strength" aria-live="polite"></span>
 			</div>
-			{include password-toggle, name: 'verify'}
+			{include password, name: 'verify'}
 			<div class="col-12 d-grid">
 				{include submit, name: 'send'}
 			</div>
@@ -25,7 +31,7 @@
 	{/embed}
 
 	<div class="auth-links">
-		<a n:href="in" class="ajax" data-link-disable>{_'Back to sign in'}</a>
-		<a n:href="recovery" class="ajax" data-link-disable>{_'Forgot your password?'}</a>
+		<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
+		<a n:href="recovery" class="ajax" data-link-disable>{='Forgot your password?'|translate}</a>
 	</div>
 {/block}

@@ -1,5 +1,5 @@
-{block title}{_'Confirm email address'}{/block}
-{block subtitle}{_'Did not get the email, or has the link expired? Enter your email address and we will send you a new link.'}{/block}
+{block title}{='Confirm email address'|translate}{/block}
+{block subtitle}{='Did not get the email, or has the link expired? Enter your email address and we will send you a new link.'|translate}{/block}
 
 {block content}
 	{embed '../Accessory/Widget/@form.latte', name: 'signVerification', class: 'ajax', najaHistory: 'replace'}
@@ -12,6 +12,6 @@
 	{/embed}
 
 	<div class="auth-links">
-		<a n:href="in" class="ajax" data-link-disable>{_'Back to sign in'}</a>
+		<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
 	</div>
 {/block}

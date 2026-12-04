@@ -1,10 +1,10 @@
 {layout '../Email/@email.latte'}
 {varType string $token}
 
-{block heading}{_'Forgot your password?'}{/block}
+{block heading}{='Forgot your password?'|translate}{/block}
 
-{block text}{_'To reset your password, enter the code you received in this email into the form. The code is valid for 15 minutes.'}{/block}
+{block text}{='To reset your password, enter the code you received in this email into the form. The code is valid for 15 minutes.'|translate}{/block}
 
 {block code}{$token}{/block}
 
-{block footer}{_'If you do not want to change your password or didn’t request a reset, you can ignore and delete this email.'}{/block}
+{block footer}{='If you do not want to change your password or didn’t request a reset, you can ignore and delete this email.'|translate}{/block}

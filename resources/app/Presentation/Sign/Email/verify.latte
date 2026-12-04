@@ -2,10 +2,10 @@
 {varType string $username}
 {varType string $link}
 
-{block heading}{_'Welcome, %s!', $username}{/block}
+{block heading}{='Welcome, %s!'|translate: $username}{/block}
 
-{block text}{_'Confirm your email address to finish the registration. The link is valid for 24 hours.'}{/block}
+{block text}{='Confirm your email address to finish the registration. The link is valid for 24 hours.'|translate}{/block}
 
-{block button}<a href="{$link}" style="color: #ffffff; text-decoration: none;">{_'Confirm email address'}</a>{/block}
+{block button}<a href="{$link}" style="color: #ffffff; text-decoration: none;">{='Confirm email address'|translate}</a>{/block}
 
-{block footer}{_'If you did not create this account, you can ignore and delete this email.'}{/block}
+{block footer}{='If you did not create this account, you can ignore and delete this email.'|translate}{/block}
