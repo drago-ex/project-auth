@@ -1,5 +1,5 @@
 @import 'core/base';
-@import 'naja/spinner';
+@import 'compostrap/src/scss/spinner';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
 // the sign-in pages are the module auth of compostrap; the forms use its password toggle, strength meter and
@@ -11,7 +11,7 @@
 @import 'compostrap/src/scss/otp-input';
 @import 'compostrap/src/scss/auth';
 
-// a link that waits for its request (HyperlinkDisable) cannot be clicked again
+// a link that waits for its request (LinkDisableHandler of drago-ui) cannot be clicked again
 .auth-body a.ajax.disabled {
 	pointer-events: none;
 	opacity: .65;

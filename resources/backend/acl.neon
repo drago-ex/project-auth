@@ -4,7 +4,7 @@ parameters:
 	# descriptions for the permissions page of drago-ex/project-permission
 	permissionLabels:
 		Backend:Admin:
-			default: Dashboard
+			view: Dashboard
 
 
 security:

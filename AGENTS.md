@@ -18,7 +18,11 @@ sign-up, password recovery, email verification, user roles and `bin/create-user`
   dependencies through `npm-loader.js` of drago-ex/project.
 - The sign pages are the compostrap module `auth` (`@layout.latte`: `auth-page`, `auth-top` with the brand, the theme toggle and the language
   dropdown [`Sign/@auth-lang.latte`: `Accessory/Widget/@nav-lang.latte` of drago-ui with the text button of the auth frame, the names in their own language], `auth-card auth-card-split` with the visual, `main.auth-body` = the snippet `content`,
-  `auth-footer`); the links under a form are plain `a.ajax` in `auth-links`. A new password (sign-up, recovery) is written in the template with
+  `auth-footer`); the links under a form are plain `a.ajax` in `auth-links`. The signals of the recovery that change
+  something (`resendRecovery` sends an e-mail, `changeRecoveryEmail` drops the code) accept only POST
+  (`#[Requires(methods: 'POST', ajax: true)]`, Nette best-practices/post-links): they are
+  `button.btn.btn-link.p-0.border-0` with `form="postForm"` (the helper form at the top of `@layout.latte`) and
+  `data-btn-submit`, so they look like the links next to them and `SubmitDisableHandler` of drago-ui stops a second click. A new password (sign-up, recovery) is written in the template with
   the strength meter (`strength-bar` + `strength-text`), not by the `password-toggle` define of drago-ex/form; the names of the levels and
   `PasswordPolicy::MinLength` are data attributes of the body (`data-strength-*`), which `sign-in.js` passes to `Strength.init()` (a presenter has
   no translate method and Latte no JSON filter here). The recovery code is the `otp-input` (`div.otp.otp-sm.otp-fill`, the height of the button, around the `token` input with
@@ -34,7 +38,7 @@ sign-up, password recovery, email verification, user roles and `bin/create-user`
   `RecoveryFactory::changePassword()` must keep the check that the code was verified. A password change
   generates a new user token, which ends the other sessions.
 - After sign-in the user goes to `SignPresenter::SignedInDestination` (`:Backend:Admin:`) when the ACL allows it
-  (`Drago\Permission\Privilege::isAllowed()`, unknown resource denied; allowed without an authorizator), otherwise
+  (`Drago\Permission\PrivilegeResolver::isAllowed()` with the privilege of the page, `forAction()`: `view`; unknown resource denied; allowed without an authorizator), otherwise
   to `FallbackDestination` (`:Front:Home:`), so a role without the dashboard gets no 403.
 - No `class_exists()` checks for optional packages such as project-account; the package stays independent.
 - Every account email goes through `Sign\Email\EmailSender` with `Email/@email.latte`; a failed send is logged and

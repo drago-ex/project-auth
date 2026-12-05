@@ -3,6 +3,7 @@ import { registerNajaExtensions } from './core/base.js';
 
 // Naja extensions of drago-ui
 import {
+	ErrorToastHandler,
 	LinkDisableHandler,
 	SpinnerHandler,
 	SubmitDisableHandler,
@@ -36,6 +37,7 @@ OtpInput.init();
 naja.snippetHandler.addEventListener('afterUpdate', (event) => OtpInput.update(event.detail.snippet));
 
 registerNajaExtensions(
+	ErrorToastHandler,
 	LinkDisableHandler,
 	SpinnerHandler,
 	SubmitDisableHandler,

@@ -10,7 +10,7 @@ use App\Presentation\Sign\Verification\ConfirmResult;
 use App\Presentation\Sign\Verification\VerificationService;
 use Drago\Application\UI\Alert;
 use Drago\Form\Autocomplete;
-use Drago\Permission\Privilege;
+use Drago\Permission\PrivilegeResolver;
 use Nette\Application\Attributes\Persistent;
 use Nette\Application\Attributes\Requires;
 use Nette\Application\UI\Form;
@@ -117,7 +117,7 @@ final class SignPresenter extends BasePresenter
 	 * @throws Exception
 	 * @throws RandomException
 	 */
-	#[Requires(ajax: true)]
+	#[Requires(methods: 'POST', ajax: true)]
 	public function handleResendRecovery(): void
 	{
 		try {
@@ -135,7 +135,7 @@ final class SignPresenter extends BasePresenter
 	}
 
 
-	#[Requires(ajax: true)]
+	#[Requires(methods: 'POST', ajax: true)]
 	public function handleChangeRecoveryEmail(): void
 	{
 		$this->sessionService->reset();
@@ -310,13 +310,13 @@ final class SignPresenter extends BasePresenter
 			return self::SignedInDestination;
 		}
 
-		// ':Backend:Admin:' -> resource 'Backend:Admin', privilege 'default'
+		// ':Backend:Admin:' -> resource 'Backend:Admin', action 'default', privilege 'view'
 		$destination = ltrim(self::SignedInDestination, ':');
 		$separator = (int) strrpos($destination, ':');
 		$resource = substr($destination, 0, $separator);
 		$action = substr($destination, $separator + 1) ?: 'default';
 
-		return Privilege::isAllowed($user, $resource, $action)
+		return PrivilegeResolver::isAllowed($user, $resource, PrivilegeResolver::forAction($action))
 			? self::SignedInDestination
 			: self::FallbackDestination;
 	}

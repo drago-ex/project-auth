@@ -35,14 +35,26 @@
 					<p class="mb-2">{='If this address is registered, we have sent a code to it:'|translate}</p>
 					<div class="d-flex align-items-center justify-content-between gap-3 rounded px-3 py-2 bg-body-tertiary">
 						<span class="text-break">{$signRecoveryToken->email}</span>
-						<a n:href="changeRecoveryEmail!" class="ajax flex-shrink-0" data-link-disable>{='Change'|translate}</a>
+						<button
+							type="submit"
+							form="postForm"
+							formaction="{link changeRecoveryEmail!}"
+							class="ajax btn btn-link p-0 border-0 align-baseline flex-shrink-0"
+							data-btn-submit
+						>{='Change'|translate}</button>
 					</div>
 				</div>
 			{/block}
 		{/embed}
 
 		<div class="auth-links">
-			<a n:href="resendRecovery!" class="ajax" data-link-disable>{='Send a new code'|translate}</a>
+			<button
+				type="submit"
+				form="postForm"
+				formaction="{link resendRecovery!}"
+				class="ajax btn btn-link p-0 border-0"
+				data-btn-submit
+			>{='Send a new code'|translate}</button>
 			<a n:href="in" class="ajax" data-link-disable>{='Back to sign in'|translate}</a>
 		</div>
 
