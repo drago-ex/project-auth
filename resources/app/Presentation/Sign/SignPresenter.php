@@ -310,13 +310,13 @@ final class SignPresenter extends BasePresenter
 			return self::SignedInDestination;
 		}
 
-		// ':Backend:Admin:' -> resource 'Backend:Admin', action 'default', privilege 'view'
+		// ':Backend:Admin:' -> resource 'Backend:Admin', action and privilege 'default'
 		$destination = ltrim(self::SignedInDestination, ':');
 		$separator = (int) strrpos($destination, ':');
 		$resource = substr($destination, 0, $separator);
 		$action = substr($destination, $separator + 1) ?: 'default';
 
-		return PrivilegeResolver::isAllowed($user, $resource, PrivilegeResolver::forAction($action))
+		return PrivilegeResolver::isAllowed($user, $resource, $action)
 			? self::SignedInDestination
 			: self::FallbackDestination;
 	}
