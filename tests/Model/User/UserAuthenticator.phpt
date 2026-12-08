@@ -26,9 +26,9 @@ require __DIR__ . '/../../bootstrap.php';
 function createRoles(array $roles = []): UserRoleRepository
 {
 	return new readonly class (new Connection(['driver' => 'mysqli', 'lazy' => true]), $roles) extends UserRoleRepository {
-		/** @param list<string> $roles */
 		public function __construct(
 			Connection $connection,
+			/** @var list<string> */
 			private array $roles,
 		) {
 			parent::__construct($connection);

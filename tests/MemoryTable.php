@@ -2,6 +2,7 @@
 
 use App\Model\User\UserEntity;
 use Dibi\Connection;
+use Dibi\Exception;
 use Dibi\Result;
 use Drago\Database\Entity;
 use Drago\Database\ExtraFluent;
@@ -15,6 +16,7 @@ use Drago\Database\Table;
  */
 readonly class MemoryTable extends Table
 {
+	/** @throws Exception */
 	public function __construct(
 		/** @var ArrayObject<int, UserEntity> */
 		public ArrayObject $records = new ArrayObject,

@@ -49,4 +49,5 @@ class UserRepository
 	{
 		return $this->table->find(UserEntity::ColumnToken, $token)
 			->record();
-	}}
+	}
+}
