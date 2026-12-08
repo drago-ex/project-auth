@@ -28,7 +28,7 @@ routing:
 
 services:
 	- App\Presentation\Sign\Recovery\SessionService
-	- App\Presentation\Sign\RateLimiter
+	- Drago\Utils\RateLimiter
 	- App\Presentation\Sign\SignInLimiter
 	- App\Presentation\Sign\Recovery\RecoveryLimiter
 	- App\Presentation\Sign\Email\EmailSender(from: %authMailFrom%)

@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 use App\Model\User\UserEntity;
-use App\Model\User\UserRepository;
+use App\Model\User\UserRoleRepository;
 use Dibi\Connection;
 use Dibi\UniqueConstraintViolationException;
 use Drago\Permission\Role;
@@ -80,9 +80,9 @@ try {
 	])->execute();
 
 	if ($admin) {
-		$users = $container->getByType(UserRepository::class);
-		\assert($users instanceof UserRepository);
-		$users->addRole((int) $model->getInsertId(), Role::Admin);
+		$roles = $container->getByType(UserRoleRepository::class);
+		\assert($roles instanceof UserRoleRepository);
+		$roles->addRole((int) $model->getInsertId(), Role::Admin);
 	}
 
 	$role = $admin ? Role::Admin : Role::User;

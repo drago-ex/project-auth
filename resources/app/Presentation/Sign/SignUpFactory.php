@@ -7,6 +7,7 @@ use App\Presentation\Sign\Verification\VerificationService;
 use Dibi\Connection;
 use Dibi\UniqueConstraintViolationException;
 use Drago\Form\Autocomplete;
+use Drago\Utils\RateLimiter;
 use Exception;
 use Nette\Application\UI\Form;
 use Nette\Http\IRequest;

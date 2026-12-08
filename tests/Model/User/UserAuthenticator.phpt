@@ -7,6 +7,7 @@
 use App\Model\User\UserAuthenticator;
 use App\Model\User\UserEntity;
 use App\Model\User\UserRepository;
+use App\Model\User\UserRoleRepository;
 use Dibi\Connection;
 use Drago\Permission\Role;
 use Nette\Security\AuthenticationException;
@@ -16,6 +17,30 @@ use Nette\Security\Permission;
 use Tester\Assert;
 
 require __DIR__ . '/../../bootstrap.php';
+
+
+/**
+ * The roles of the users in memory.
+ * @param list<string> $roles
+ */
+function createRoles(array $roles = []): UserRoleRepository
+{
+	return new readonly class (new Connection(['driver' => 'mysqli', 'lazy' => true]), $roles) extends UserRoleRepository {
+		/** @param list<string> $roles */
+		public function __construct(
+			Connection $connection,
+			private array $roles,
+		) {
+			parent::__construct($connection);
+		}
+
+
+		public function getRoles(int $userId): array
+		{
+			return $this->roles;
+		}
+	};
+}
 
 
 test('Unknown email costs a password hash, so the response time does not reveal accounts', function () {
@@ -37,7 +62,7 @@ test('Unknown email costs a password hash, so the response time does not reveal 
 		}
 	};
 
-	$authenticator = new UserAuthenticator($passwords, $repository);
+	$authenticator = new UserAuthenticator($passwords, $repository, createRoles());
 
 	Assert::exception(
 		fn() => $authenticator->authenticate('nobody@example.com', 'secret'),
@@ -70,7 +95,7 @@ test('An unconfirmed account cannot sign in, but only after the right password',
 		}
 	};
 
-	$authenticator = new UserAuthenticator($passwords, $repository);
+	$authenticator = new UserAuthenticator($passwords, $repository, createRoles());
 
 	$e = Assert::exception(
 		fn() => $authenticator->authenticate('new@example.com', 'wrong password'),
@@ -101,12 +126,10 @@ function signInRoles(array $roles, ?Authorizator $authorizator): array
 	$user->password = $passwords->hash('correct horse battery staple');
 	$user->verifiedAt = new DateTimeImmutable;
 
-	$repository = new class (new Connection(['driver' => 'mysqli', 'lazy' => true]), $user, $roles) extends UserRepository {
+	$repository = new class (new Connection(['driver' => 'mysqli', 'lazy' => true]), $user) extends UserRepository {
 		public function __construct(
 			Connection $connection,
 			private UserEntity $user,
-			/** @var list<string> */
-			private array $roles,
 		) {
 			parent::__construct($connection);
 		}
@@ -116,15 +139,9 @@ function signInRoles(array $roles, ?Authorizator $authorizator): array
 		{
 			return $this->user;
 		}
-
-
-		public function getRolesByUser(int $userId): array
-		{
-			return $this->roles;
-		}
 	};
 
-	$authenticator = new UserAuthenticator($passwords, $repository, authorizator: $authorizator);
+	$authenticator = new UserAuthenticator($passwords, $repository, createRoles($roles), authorizator: $authorizator);
 	return $authenticator->authenticate('user@example.com', 'correct horse battery staple')->getRoles();
 }
 

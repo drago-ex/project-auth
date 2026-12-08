@@ -19,6 +19,7 @@ readonly class UserAuthenticator implements Authenticator, IdentityHandler
 	public function __construct(
 		private Passwords $password,
 		private UserRepository $userRepository,
+		private UserRoleRepository $userRoleRepository,
 		private bool $requireVerification = true,
 		private ?Authorizator $authorizator = null,
 	) {
@@ -95,7 +96,7 @@ readonly class UserAuthenticator implements Authenticator, IdentityHandler
 	 */
 	private function getRoles(int $userId): array
 	{
-		$roles = $this->userRepository->getRolesByUser($userId);
+		$roles = $this->userRoleRepository->getRoles($userId);
 		if ($this->authorizator instanceof Permission) {
 			$roles = array_values(array_filter($roles, $this->authorizator->hasRole(...)));
 		}

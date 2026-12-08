@@ -19,6 +19,7 @@ class UserEntity extends Entity
 		ColumnToken = 'token',
 		ColumnVerifiedAt = 'verified_at';
 
+	/** The sign-up allows a shorter name than the column of project-permission (255) on purpose. */
 	public const int ColumnUsernameSize = 50,
 		ColumnEmailSize = 254;
 

@@ -1,18 +1,13 @@
 --
 --  Database users
 -- ---------------
--- Email addresses can have up to 254 characters, and password hashes other than bcrypt
--- (e.g. Argon2, or a future PASSWORD_DEFAULT) are longer than 60 characters.
+-- The table users (id, username, email) comes from drago-ex/project-permission, whose migrations run first; the
+-- sign-in adds its own columns. Password hashes other than bcrypt (e.g. Argon2, or a future PASSWORD_DEFAULT) are
+-- longer than 60 characters. The email is NULL in the base; every account of this package has one (the sign-up and
+-- create-user require it), so it is made NOT NULL here.
 -- verified_at is set once the email address is confirmed (or right away without verification).
-CREATE TABLE users (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    email VARCHAR(254) NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    token VARCHAR(32) NOT NULL,
-    verified_at DATETIME NULL,
-    CONSTRAINT uq_users_email UNIQUE (email)
-)
-    ENGINE = InnoDB
-    DEFAULT CHARSET = utf8mb4
-    COLLATE = utf8mb4_unicode_ci;
+ALTER TABLE users
+    MODIFY email VARCHAR(254) NOT NULL,
+    ADD password VARCHAR(255) NOT NULL,
+    ADD token VARCHAR(32) NOT NULL,
+    ADD verified_at DATETIME NULL;

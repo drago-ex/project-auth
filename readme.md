@@ -12,6 +12,7 @@ emails, user roles and a command to create users.
 - PHP >= 8.3, < 9
 - MySQL or MariaDB
 - [Drago Project](https://github.com/drago-ex/project)
+- [Project Permission](https://github.com/drago-ex/project-permission)
 
 ## Installation
 
@@ -28,8 +29,9 @@ password shows its strength while it is typed and the recovery code is typed int
 ## Database
 
 The connection is `local/db.neon` of the project; [Docker Database](https://github.com/drago-ex/project-docker-db)
-adds the database and this file. The migrations create the tables `users`, `user_tokens` and `user_roles` and run
-before the packages that use them:
+adds the database and this file. The table `users` and the roles of users (`user_roles`) come from
+[Project Permission](https://github.com/drago-ex/project-permission), whose migrations run first; the migrations of
+this package make the email of `users` required and add the password and the confirmation and create the table `user_tokens`:
 
 ```bash
 php vendor/bin/migration db:migrate --packages
@@ -63,12 +65,13 @@ Create a user from the console; the email and the password are checked, `--admin
 php vendor/bin/create-user <username> <email> <password> [--admin]
 ```
 
-The roles of users are stored by name in `user_roles` (`admin` or a custom role of
-[Project Permission](https://github.com/drago-ex/project-permission)); a user may have more roles. A user without
-a role is `user`, roles the ACL does not know are left out on sign-in. A role can be given in code:
+The roles of users are stored by name in `user_roles` of
+[Project Permission](https://github.com/drago-ex/project-permission) (`admin` or a custom role), where the
+administration sets them; a user may have more roles. A user without a role is `user`, roles the ACL does not know
+are left out on sign-in. A role can be given in code:
 
 ```php
-$userRepository->addRole($userId, Drago\Permission\Role::Admin);
+$userRoleRepository->addRole($userId, Drago\Permission\Role::Admin); // App\Model\User\UserRoleRepository
 ```
 
 Require a signed-in user in a presenter; a visitor goes to the sign-in and back to the requested page:
@@ -133,4 +136,6 @@ The rules are in `Sign/acl.neon`: the resource `Sign`, for everyone. The same fi
 (`permissionLabels`) for the permissions page of [Project Permission](https://github.com/drago-ex/project-permission).
 
 The package also replaces `Backend/Admin/acl.neon` of [Project Backend](https://github.com/drago-ex/project-backend)
-once, so the administration is for the administrator and a guest is sent to the sign-in page.
+and `Backend/Permission/acl.neon` of [Project Permission](https://github.com/drago-ex/project-permission) once with
+the files without the rule for guests, so the administration and the roles and permissions are for the
+administrator and the roles given them, and a guest is sent to the sign-in page.

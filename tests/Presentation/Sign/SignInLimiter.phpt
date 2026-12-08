@@ -4,8 +4,8 @@
  * Test: App\Presentation\Sign\SignInLimiter
  */
 
-use App\Presentation\Sign\RateLimiter;
 use App\Presentation\Sign\SignInLimiter;
+use Drago\Utils\RateLimiter;
 use Nette\Caching\Storages\MemoryStorage;
 use Tester\Assert;
 

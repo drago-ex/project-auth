@@ -2,7 +2,7 @@
 
 namespace App\Presentation\Sign\Recovery;
 
-use App\Presentation\Sign\RateLimiter;
+use Drago\Utils\RateLimiter;
 use Throwable;
 
 
